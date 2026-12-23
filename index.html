@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aytekstil</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: #173f43;
+    padding: 15px;
+    list-style: none;
+    margin: 0;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.foto {
+    position: relative;
+}
+
+.foto img {
+    width: 100%;
+    height: calc(100vh - 116px);
+    object-fit: cover;
+    display: block;
+}
+
+.foto a {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background: #173f43;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+}
+
+.tanitim {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.tanitim h1 {
+    color: #173f43;
+}
+
+.tanitim p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+footer {
+    background: #173f43;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkımızda.html">Hakkımızda</a></li>
+            <li><a href="urunler.html">Ürünler</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="kayitlar.html">Kayıtlar</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="foto">
+        <img src="görseller/aytekstillogo.png" alt="Aytekstil">
+        <a href="iletisim.html">İLETİŞİME GEÇ</a>
+    </div>
+
+    <section class="tanitim">
+        <h1>Aytekstil – Özel Ölçü Minder Üretimi</h1>
+
+        <p>
+            Aytekstil olarak sedir, şark köşesi, sandalye ve palet
+            minderleri üretiyoruz. İhtiyaçlarınıza uygun ölçü,
+            kumaş ve tasarımlarla kaliteli ürünler sunuyoruz.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Aytekstil</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ürünler / Galeri</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body { margin: 0; font-family: Arial; }
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: #173f43;
+    padding: 15px;
+    margin: 0;
+    list-style: none;
+}
+
+.menu a { color: white; text-decoration: none; }
+.menu a:hover { color: orange; }
+
+h1 { margin: 20px; }
+
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+.galeri img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+footer {
+    background: #173f43;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+@media (max-width: 992px) {
+    .galeri { grid-template-columns: repeat(2, 1fr); }
+    .galeri img { height: 300px; }
+}
+
+@media (max-width: 576px) {
+    .galeri { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkımızda.html">Hakkımızda</a></li>
+            <li><a href="urunler.html">Ürünler</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="kayitlar.html">Kayıtlar</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Ürünler / Galeri</h1>
+
+    <div class="galeri">
+        <img src="görseller/galeri1.jpg" alt="Minder ürünü">
+        <img src="görseller/galeri2.jpg" alt="Ahşap koltuk minderi">
+        <img src="görseller/galeri3.jpg" alt="Salıncak minderi">
+        <img src="görseller/galeri4.jpg" alt="Dekoratif yastıklar">
+        <img src="görseller/galeri5.jpg" alt="Yeşil kırlent">
+        <img src="görseller/galeri6.jpg" alt="Yer minderi">
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Aytekstil</p>
+</footer>
+
+</body>
+</html>

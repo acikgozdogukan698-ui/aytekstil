@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kayıtlar</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body { margin: 0; font-family: Arial; }
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: #173f43;
+    padding: 15px;
+    list-style: none;
+    margin: 0;
+}
+
+.menu a { color: white; text-decoration: none; }
+.menu a:hover { color: orange; }
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px 20px;
+    min-height: 60vh;
+}
+
+.kayit {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+button {
+    background: #173f43;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+footer {
+    background: #173f43;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkımızda.html">Hakkımızda</a></li>
+            <li><a href="urunler.html">Ürünler</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="kayitlar.html">Kayıtlar</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Gelen Mesajlar</h1>
+
+    <button onclick="tumunuSil()">Tüm Kayıtları Sil</button>
+
+    <div id="liste"></div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Aytekstil</p>
+</footer>
+
+<script>
+function goster() {
+    let kayitlar = JSON.parse(localStorage.getItem("kayitlar") || "[]");
+    let liste = document.getElementById("liste");
+    liste.innerHTML = "";
+
+    if (kayitlar.length === 0) {
+        liste.textContent = "Henüz kayıtlı mesaj yok.";
+        return;
+    }
+
+    kayitlar.forEach((k, index) => {
+        let div = document.createElement("div");
+        div.className = "kayit";
+
+        let p = document.createElement("p");
+        p.textContent = k.ad + " | " + k.eposta + " | " +
+                        k.telefon + " | " + k.mesaj + " | " +
+                        (k.tarih || "Tarih yok");
+
+        let buton = document.createElement("button");
+        buton.textContent = "Sil";
+        buton.onclick = function() {
+            kayitSil(index);
+        };
+
+        div.appendChild(p);
+        div.appendChild(buton);
+        liste.appendChild(div);
+    });
+}
+
+// Tek kayıt silme
+function kayitSil(index) {
+    let kayitlar = JSON.parse(localStorage.getItem("kayitlar") || "[]");
+    kayitlar.splice(index, 1);
+    localStorage.setItem("kayitlar", JSON.stringify(kayitlar));
+    goster();
+}
+
+// Bütün kayıtları silme
+function tumunuSil() {
+    if (confirm("Bütün kayıtları silmek istiyor musunuz?")) {
+        localStorage.setItem("kayitlar", JSON.stringify([]));
+        goster();
+    }
+}
+
+goster();
+</script>
+
+</body>
+</html>
